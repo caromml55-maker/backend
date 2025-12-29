@@ -1,0 +1,10 @@
+@startuml
+actor Usuario
+
+Usuario --> "Capa de Presentación\n(Angular)"
+
+"Capa de Presentación\n(Angular)" --> "Capa de Fachada\n(Controllers REST)"
+"Capa de Fachada\n(Controllers REST)" --> "Capa de Negocio\n(Services)"
+"Capa de Negocio\n(Services)" --> "Capa de Acceso a Datos\n(DAO / Repository)"
+"Capa de Acceso a Datos\n(DAO / Repository)" --> "Base de Datos Relacional"
+@enduml

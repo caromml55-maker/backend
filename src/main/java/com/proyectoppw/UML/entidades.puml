@@ -1,0 +1,187 @@
+@startuml
+package "Entidades" {
+
+  class Usuario {
+    - id : Long
+    - nombreCompleto : String
+    - email : String
+    - password : String
+    - enabled : Boolean
+    - fechaRegistro : LocalDateTime
+    - roles : Set<Rol>
+    + getId() : Long
+    + getNombreCompleto() : String
+    + getEmail() : String
+    + getPassword() : String
+    + getEnabled() : Boolean
+    + getFechaRegistro() : LocalDateTime
+    + getRoles() : Set<Rol>
+    + setId(id : Long)
+    + setNombreCompleto(nombreCompleto : String)
+    + setEmail(email : String)
+    + setPassword(password : String)
+    + setEnabled(enabled : Boolean)
+    + setFechaRegistro(fechaRegistro : LocalDateTime)
+    + setRoles(roles : Set<Rol>)
+  }
+
+  class Rol {
+    - id : Long
+    - nombre : String
+    + getId() : Long
+    + getNombre() : String
+    + setId(id : Long)
+    + setNombre(nombre : String)
+  }
+
+  class Programador {
+    - id : Long
+    - usuario : Usuario
+    - displayName : String
+    - especialidad : String
+    - descripcion : String
+    - photoUrl : String
+    - github : String
+    - linkedin : String
+    - portafolio : String
+    - proyectos : List<Proyecto>
+    - disponibilidades : List<Disponibilidad>
+    + getId() : Long
+    + getUsuario() : Usuario
+    + getDisplayName() : String
+    + getEspecialidad() : String
+    + getDescripcion() : String
+    + getPhotoUrl() : String
+    + getGithub() : String
+    + getLinkedin() : String
+    + getPortafolio() : String
+    + getProyectos() : List<Proyecto>
+    + getDisponibilidades() : List<Disponibilidad>
+    + setId(id : Long)
+    + setUsuario(usuario : Usuario)
+    + setDisplayName(displayName : String)
+    + setEspecialidad(especialidad : String)
+    + setDescripcion(descripcion : String)
+    + setPhotoUrl(photoUrl : String)
+    + setGithub(github : String)
+    + setLinkedin(linkedin : String)
+    + setPortafolio(portafolio : String)
+    + setProyectos(proyectos : List<Proyecto>)
+    + setDisponibilidades(disponibilidades : List<Disponibilidad>)
+  }
+
+  class Proyecto {
+    - id : Long
+    - programador : Programador
+    - titulo : String
+    - descripcion : String
+    - urlDemo : String
+    - urlRepo : String
+    - activo : Boolean
+    - fechaCreacion : LocalDateTime
+    + getId() : Long
+    + getProgramador() : Programador
+    + getTitulo() : String
+    + getDescripcion() : String
+    + getUrlDemo() : String
+    + getUrlRepo() : String
+    + getActivo() : Boolean
+    + getFechaCreacion() : LocalDateTime
+    + setId(id : Long)
+    + setProgramador(programador : Programador)
+    + setTitulo(titulo : String)
+    + setDescripcion(descripcion : String)
+    + setUrlDemo(urlDemo : String)
+    + setUrlRepo(urlRepo : String)
+    + setActivo(activo : Boolean)
+    + setFechaCreacion(fechaCreacion : LocalDateTime)
+  }
+
+  class Asesoria {
+    - id : Long
+    - programador : Programador
+    - usuario : Usuario
+    - fechaHoraInicio : LocalDateTime
+    - fechaHoraFin : LocalDateTime
+    - modalidad : String
+    - estado : String
+    - tema : String
+    - observaciones : String
+    + getId() : Long
+    + getProgramador() : Programador
+    + getUsuario() : Usuario
+    + getFechaHoraInicio() : LocalDateTime
+    + getFechaHoraFin() : LocalDateTime
+    + getModalidad() : String
+    + getEstado() : String
+    + getTema() : String
+    + getObservaciones() : String
+    + setId(id : Long)
+    + setProgramador(programador : Programador)
+    + setUsuario(usuario : Usuario)
+    + setFechaHoraInicio(fechaHoraInicio : LocalDateTime)
+    + setFechaHoraFin(fechaHoraFin : LocalDateTime)
+    + setModalidad(modalidad : String)
+    + setEstado(estado : String)
+    + setTema(tema : String)
+    + setObservaciones(observaciones : String)
+  }
+
+  class Disponibilidad {
+    - id : Long
+    - programador : Programador
+    - diaSemana : String
+    - horaInicio : LocalTime
+    - horaFin : LocalTime
+    - modalidad : String
+    + getId() : Long
+    + getProgramador() : Programador
+    + getDiaSemana() : String
+    + getHoraInicio() : LocalTime
+    + getHoraFin() : LocalTime
+    + getModalidad() : String
+    + setId(id : Long)
+    + setProgramador(programador : Programador)
+    + setDiaSemana(diaSemana : String)
+    + setHoraInicio(horaInicio : LocalTime)
+    + setHoraFin(horaFin : LocalTime)
+    + setModalidad(modalidad : String)
+  }
+
+  class Notificacion {
+    - id : Long
+    - asesoria : Asesoria
+    - tipo : String
+    - destinatario : String
+    - fechaProgramada : LocalDateTime
+    - fechaEnviada : LocalDateTime
+    - estado : String
+    - detalleError : String
+    + getId() : Long
+    + getAsesoria() : Asesoria
+    + getTipo() : String
+    + getDestinatario() : String
+    + getFechaProgramada() : LocalDateTime
+    + getFechaEnviada() : LocalDateTime
+    + getEstado() : String
+    + getDetalleError() : String
+    + setId(id : Long)
+    + setAsesoria(asesoria : Asesoria)
+    + setTipo(tipo : String)
+    + setDestinatario(destinatario : String)
+    + setFechaProgramada(fechaProgramada : LocalDateTime)
+    + setFechaEnviada(fechaEnviada : LocalDateTime)
+    + setEstado(estado : String)
+    + setDetalleError(detalleError : String)
+  }
+}
+
+Usuario "1" -- "0..*" Rol
+Usuario "1" -- "0..1" Programador
+Programador "1" -- "0..*" Proyecto
+Programador "1" -- "0..*" Disponibilidad
+Programador "1" -- "0..*" Asesoria
+Usuario "1" -- "0..*" Asesoria
+Asesoria "1" -- "0..*" Notificacion
+
+@enduml

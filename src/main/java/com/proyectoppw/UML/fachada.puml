@@ -1,0 +1,17 @@
+@startuml
+package "Fachada de Negocio" {
+
+  class UsuarioController {
+    +POST /usuarios
+    +GET /usuarios
+  }
+
+  class AsesoriaController {
+    +POST /asesorias
+    +PUT /asesorias/confirmar
+  }
+}
+
+UsuarioController --> UsuarioService
+AsesoriaController --> AsesoriaService
+@enduml

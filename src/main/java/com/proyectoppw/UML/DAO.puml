@@ -1,0 +1,23 @@
+@startuml
+package "DAO" {
+
+  class UsuarioDAO {
+    +save(Usuario)
+    +findByEmail(String)
+    +findAll()
+    +deleteById(Long)
+  }
+
+  class ProgramadorDAO {
+    +findAll()
+  }
+
+  class AsesoriaDAO {
+    +findByEstado(EstadoAsesoria)
+  }
+}
+
+UsuarioDAO --> Usuario
+ProgramadorDAO --> Programador
+AsesoriaDAO --> Asesoria
+@enduml

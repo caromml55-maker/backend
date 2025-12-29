@@ -1,0 +1,24 @@
+@startuml
+package "Lógica de Negocio" {
+
+  class UsuarioService {
+    +registrarUsuario()
+    +buscarPorEmail()
+  }
+
+  class AsesoriaService {
+    +crearAsesoria()
+    +confirmarAsesoria()
+    +rechazarAsesoria()
+  }
+
+  class NotificacionService {
+    +enviarCorreo()
+    +programarNotificacion()
+  }
+}
+
+UsuarioService --> UsuarioDAO
+AsesoriaService --> AsesoriaDAO
+NotificacionService --> NotificacionDAO
+@enduml
